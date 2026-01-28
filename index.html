@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QHRHEK2G85"></script>
+    <script>!function () { function a() { dataLayer.push(arguments) } window.dataLayer = window.dataLayer || [], a("js", new Date), a("config", "G-QHRHEK2G85") }();</script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFIQ — Creative Agency</title>
+    <link rel="icon" href="#">
+    <meta name="keywords" content="video editing, graphic design, web development, copywriting, creative agency">
+    <meta name="author" content="CRAFIQ">
+    <meta name="description" content="CRAFIQ - A creative agency specializing in video editing, graphic design, web development, and copywriting.">
+    <meta property="og:title" content="CRAFIQ — Creative Agency">
+    <meta property="og:type" content="website">
+    <meta property="og:description"
+        content="CRAFIQ creates compelling visual content and digital experiences through video editing, graphic design, web development, and copywriting.">
+    <meta property="og:url" content="https://crafiq.com/">
+    <meta property="og:image" content="https://crafiq.com/og-image.png">
+    <meta name="theme-color" content="#14CF93">
+    <meta name="twitter:card" content="CRAFIQ - Creative Agency">
+    <meta name="twitter:site" content="@crafiq">
+    <meta name="twitter:creator" content="@crafiq">
+    <meta name="twitter:url" content="https://crafiq.com">
+    <meta name="twitter:title" content="CRAFIQ Creative Agency">
+    <meta name="twitter:description"
+        content="CRAFIQ is a creative agency based specializing in video editing, graphic design, web development, and copywriting.">
+    <meta name="twitter:image" content="https://crafiq.com/twitter-image.png">
+    <meta name="twitter:image:alt" content="CRAFIQ Creative Agency">
+    <link rel="stylesheet" href="css/index.3df6df01.css">
+    <link rel="stylesheet" href="css/index.24a51c92.css">
+    <link rel="stylesheet" href="css/index.2b8c6830.css">
+    <link rel="icon" href="images/favicon.f978ef38.svg">
+    
+    <!-- Cyberpunk Gallery Styles -->
+    <style>
+        /* Cyberpunk Gallery Styles */
+        @import url("https://fonts.googleapis.com/css?family=Montserrat:400,400i,700");
+        *,
+        ::before,
+        ::after {
+            box-sizing: border-box;
+            border-style: solid;
+            border-width: 0;
+        }
+        
+        #gallery-section {
+            background: #ffffff;
+            color: #33def4;
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gallery-loading {
+            z-index: 9999;
+            background: #01012a;
+            color: #33def4;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.8s 0.8s cubic-bezier(0.755, 0.05, 0.855, 0.06), 
+            visibility 0.8s 0.8s cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        }
+        
+        .gallery-loading.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .gallery-loading .loading-container {
+            position: relative;
+            width: 40%;
+            overflow: hidden;
+        }
+        
+        .gallery-loading .loading-container .counter {
+            padding: 0.8rem;
+            transform: traslate(0, 0);
+        }
+        
+        .gallery-loading .loading-container .counter.loaded {
+            animation: counter-animation 0.8s 
+            cubic-bezier(0.755, 0.05, 0.855, 0.06) 0.8s 1 normal forwards running;
+        }
+        
+        .gallery-loading .loading-container .line {
+            position: absolute;
+            background: #03e2e7;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+        }
+        
+        .gallery-loading .loading-container .line.loaded {
+            animation: line-animation 0.8s 
+            cubic-bezier(0.755, 0.05, 0.855, 0.06) 0s 1 normal forwards running;
+        }
+        
+        @keyframes counter-animation {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(0, 10%);
+            }
+        }
+        
+        @keyframes line-animation {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .gallery-title h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #33def4;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .gallery-title p {
+            font-size: 1.2rem;
+            color: #FE296D;
+            letter-spacing: 1px;
+        }
+        
+        .gallery-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <nav> <a href="index.html">CRAFIQ</a> <a href="services.html" class="o-desktop">Services</a>
+        <div class="c-nav-social o-desktop"> <a href="#">Socials</a>
+            <div class="c-nav-social__dropdown">
+                <ul>
+                    <li style="--order:1"><a data-router-disabled=""
+                            href="https://www.behance.net/crafiq">Behance</a></li>
+                    <li style="--order:2"><a data-router-disabled=""
+                            href="https://www.instagram.com/crafiq/">Instagram</a></li>
+                    <li style="--order:3"><a data-router-disabled=""
+                            href="https://twitter.com/crafiq">Twitter</a></li>
+                    <li style="--order:4"><a data-router-disabled=""
+                            href="https://dribbble.com/crafiq">Dribbble</a></li>
+                </ul>
+            </div>
+        </div> <a data-router-disabled=""
+            href="/cdn-cgi/l/email-protection#9bf3f2dbfaf9f3f2e8f3fef0f1f3fab5f6fe">Contact</a>
+    </nav>
+    <div class="c-loader is-loading">
+        <p class="js-split">Creative Agency<br><span class="js-year">©2023</span></p>
+        <div class="c-loader__bg"></div>
+        <div class="c-loader__bg"></div>
+        <h2 class="is-loading js-loader-title js-split-word"> <span><span style="--order:1"
+                    class="js-loader-title-child">CRAFIQ <div class="o-accent" style="display:inline">AGENCY</div>
+                    </span></span> <span><span style="--order:2" class="js-loader-title-child"> CUTS</span></span>
+            <span><span style="--order:3" class="js-loader-title-child"> Solutions</span></span> </h2>
+        <div class="c-loading__anim"></div>
+    </div>
+    <div class="c-play__bg"></div>
+    <div class="c-home__bg"></div>
+    <main>
+        <div id="js-scroll" data-router-wrapper="">
+            <div data-router-view="home" data-transition-in="home">
+                <div class="c-cursor" id="js-cursor" style="transform:translate(100%,100%)">
+                    <div>
+                        <p>Video Editing</p>
+                        <div data-animate="true">
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/video-editing-demo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/video-editing-demo2.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/video-editing-demo3.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/video-editing-demo4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/video-editing-demo5.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div>
+                        <p>Graphic Design</p>
+                        <div data-animate="true">
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/design-demo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/design-demo2.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/design-demo3.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/design-demo4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/design-demo5.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div>
+                        <p>Web Development</p>
+                        <div data-animate="true">
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/web-demo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/web-demo2.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/web-demo3.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/web-demo4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/web-demo5.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div>
+                        <p>Copywriting</p>
+                        <div data-animate="true">
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/copy-demo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/copy-demo2.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/copy-demo3.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/copy-demo4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <video muted loop playsinline preload="auto">
+                                <source src="videos/copy-demo5.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+                <div data-scroll-section="" class="c-title o-section">
+                    <div class="c-title__row">
+                        <div>
+                            <h2 class="js-hero-title"><span class="line-parent"><span
+                                        class="line-child">CRAFIQ</span></span></h2>
+                        </div>
+                        <div class="c-t-a-info c-t-a-info--desktop">
+                            <p class="o-title-small"> <span class="line-parent"><span class="line-child">Currently
+                                        Available <span class="o-accent">FOR</span></span></span> <span
+                                    class="line-parent"><span class="line-child">Projects Worldwide</span></span> </p>
+                            <p class="o-title-small"> <span class="line-parent"><span class="line-child">Ready to create
+                                        <span class="js-time">WITH YOU</span></span></span> <span class="line-parent"><span
+                                        class="line-child">Let's build something amazing</span></span> </p>
+                        </div>
+                    </div>
+                    <div class="c-title__row">
+                        <div class="c-title__svg"> <img class="c-down-btn o-desktop" alt="Scroll Down"
+                                src="images/down-arrow.040970d7.svg">
+                            <div class="c-visual-line o-mobile"></div>
+                            <div class="c-visual"> <svg id="Visual" xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 35 870 305">
+                                    <!-- SVG paths remain the same -->
+                                </svg> </div>
+                        </div>
+                        <div>
+                            <h2 class="_title-fit js-hero-title"><span class="line-parent"><span
+                                        class="line-child">AGENCY</span></span></h2>
+                        </div>
+                    </div>
+                    <div class="c-title__row o-mobile">
+                        <div class="c-t-a-info c-t-a-info--mobile">
+                            <p class="o-title-small"> <span class="line-parent"><span class="line-child">Currently
+                                        Available <span class="o-accent">FOR</span></span></span> <span
+                                    class="line-parent"><span class="line-child">Projects Worldwide</span></span> </p>
+                            <p class="o-title-small"> <span class="line-parent"><span class="line-child">Ready to create
+                                        <span class="js-time">WITH YOU</span></span></span> <span class="line-parent"><span
+                                        class="line-child">Let's build something amazing</span></span> </p>
+                        </div>
+                    </div>
+                </div>
+                <div data-scroll-section="" class="c-about o-section">
+                    <div> <span class="o-mobile o-title-small">About CRAFIQ</span>
+                        <p class="js-reveal js-split" data-scroll=""> We are CRAFIQ, we create <span
+                                class="o-accent u-non">impactful</span> and engaging content through video editing, graphic design, web development, and compelling copywriting. </p>
+                        <div class="o-mobile"> <a
+                                href="/cdn-cgi/l/email-protection#bdd5d4fddcded4d5cfd4d9d7d6d4dd92d1d9"> <img
+                                    src="images/contact-icon.dee7a034.svg" alt="Message us"> Contact </a> </div>
+                    </div>
+                    <div class="c-about-cards js-cards">
+                        <div><img src="images/sample (3).png" alt="Video Editing"></div>
+                        <div><img src="images/sample (2).png" alt="Graphic Design"></div>
+                        <div><img src="images/sample (1).png" alt="Web Development"></div>
+                    </div>
+                </div>
+                <div data-scroll-section="" class="c-works" id="js-work">
+                    <div id="js-work-bg" class="c-work-bg"
+                        style="--clr1:#f5f5f5;--clr2:#f5f5f5;--clr3:#f5f5f5;--clr4:#f5f5f5"></div>
+                    <div class="c-services"> <svg class="o-ui-arrow" width="64" height="64" viewBox="0 0 64 64"
+                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3.10162 3.10156L62.9999 62.9999" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            <path d="M63 1.00001L63 63L0.999989 63" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                        </svg>
+                        <div> <span class="o-title-small">Services We <span class="o-accent">Offer</span><br>
+                                </span>
+                            <p>Video Editing / Graphic Design / Web Development / Copywriting</p>
+                        </div>
+                    </div>
+                    <hr data-scroll="">
+                    <div class="c-works_title">
+                        <div>
+                            <h2 class="js-reveal o-title"> <span class="line-parent"><span class="line-child">Our
+                                    </span></span> <span class="line-parent"><span class="line-child">Serv<span
+                                            class="o-accent">i</span>ces</span></span> </h2>
+                            <p class="o-desktop">(04)</p>
+                        </div> <svg class="o-ui-arrow" width="64" height="64" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3.10162 3.10156L62.9999 62.9999" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            <path d="M63 1.00001L63 63L0.999989 63" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="c-projects__wrap">
+                        <div class="c-project__row">
+                         <div class="c-project js-project u-width-1">
+    <a href="video-editing.html" target="_blank" class="c-project-link">
+
+        <!-- Video Wrapper -->
+        <div class="c-project-media">
+            <video
+                class="c-project-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto">
+                <source src="images/Video Editor Showreel 2025  Video Editor Portfolio - Che Hutchinson Serju (1080p, h264).mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Project Info -->
+        <div class="c-project-info">
+            <p>SERVICE: VIDEO EDITING</p>
+            <p>ROLE: PROFESSIONAL VIDEO PRODUCTION</p>
+
+            <div class="c-project-cta">
+                <p>V<span class="o-accent">i</span>deo Editing</p>
+
+                <div class="c-prj-btn js-tab-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.56 9.56">
+                        <line x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                            stroke="#4e4e4e" stroke-width="0.75" />
+                        <polyline points="5.01 0.38 9.18 0.38 9.18 4.55"
+                            fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                            stroke-width="0.75" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+    </a>
+</div>
+
+                            <div class="c-project js-project u-width-2"> <a
+                                    href="graphic-design.html" target="_blank"> <img data-scroll=""
+                                        data-scroll-speed="-1" src="images/design-service.835f9d62.png" alt="Service: Graphic Design">
+                                    <div class="c-project-info">
+                                        <p>SERVICE: GRAPHIC DESIGN</p>
+                                        <p>ROLE: VISUAL BRANDING & DESIGN</p>
+                                        <div class="c-project-cta">
+                                            <p>Graph<span class="o-accent">i</span>c Design</p>
+                                            <div class="c-prj-btn js-tab-arrow"> <svg id="arrow"
+                                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.56 9.56">
+                                                    <line id="line1" x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                                                        fill="#4e4e4e" stroke="#4e4e4e" stroke-miterlimit="10"
+                                                        stroke-width="0.75"></line>
+                                                    <line id="line2" x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                                                        fill="#4e4e4e" stroke="#4e4e4e" stroke-miterlimit="10"
+                                                        stroke-width="0.75"></line>
+                                                    <polyline id="arrow-head-1" points="5.01 0.38 9.18 0.38 9.18 4.55"
+                                                        fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                                                        stroke-miterlimit="10" stroke-width="0.75"></polyline>
+                                                    <polyline id="arrow-head-2" points="5.01 0.38 9.18 0.38 9.18 4.55"
+                                                        fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                                                        stroke-miterlimit="10" stroke-width="0.75"></polyline>
+                                                </svg> </div>
+                                        </div>
+                                    </div>
+                                </a> </div>
+                        </div>
+                        <div class="c-project__row">
+                            <div class="c-project js-project u-width-3"> <a
+                                    href="web-development.html" target="_blank"> <img data-scroll="" data-scroll-speed="-1"
+                                        src="images/web-service.6fc624fe.png" alt="Service: Web Development">
+                                    <div class="c-project-info">
+                                        <p>SERVICE: WEB DEVELOPMENT</p>
+                                        <p>ROLE: FULL STACK DEVELOPMENT</p>
+                                        <div class="c-project-cta">
+                                            <p>Web <span class="o-accent">D</span>evelopment</p>
+                                            <div class="c-prj-btn js-tab-arrow"> <svg id="arrow"
+                                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.56 9.56">
+                                                    <line id="line1" x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                                                        fill="#4e4e4e" stroke="#4e4e4e" stroke-miterlimit="10"
+                                                        stroke-width="0.75"></line>
+                                                    <line id="line2" x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                                                        fill="#4e4e4e" stroke="#4e4e4e" stroke-miterlimit="10"
+                                                        stroke-width="0.75"></line>
+                                                    <polyline id="arrow-head-1" points="5.01 0.38 9.18 0.38 9.18 4.55"
+                                                        fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                                                        stroke-miterlimit="10" stroke-width="0.75"></polyline>
+                                                    <polyline id="arrow-head-2" points="5.01 0.38 9.18 0.38 9.18 4.55"
+                                                        fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                                                        stroke-miterlimit="10" stroke-width="0.75"></polyline>
+                                                </svg> </div>
+                                        </div>
+                                    </div>
+                                </a> </div>
+                        </div>
+                        <div class="c-project__row">
+                            <div class="c-project js-project u-width-4"> <a
+                                    href="copywriting.html" target="_blank"> <img data-scroll="" data-scroll-speed="-.8"
+                                        src="images/copy-service.4faa619b.png" alt="Service: Copywriting">
+                                    <div class="c-project-info">
+                                        <p>SERVICE: COPYWRITING</p>
+                                        <p>ROLE: CONTENT CREATION & STRATEGY</p>
+                                        <div class="c-project-cta">
+                                            <p>C<span class="o-accent">o</span>pywriting</p>
+                                            <div class="c-prj-btn js-tab-arrow"> <svg id="arrow"
+                                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9.56 9.56">
+                                                    <line id="line1" x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                                                        fill="#4e4e4e" stroke="#4e4e4e" stroke-miterlimit="10"
+                                                        stroke-width="0.75"></line>
+                                                    <line id="line2" x1="0.27" y1="9.29" x2="9.18" y2="0.38"
+                                                        fill="#4e4e4e" stroke="#4e4e4e" stroke-miterlimit="10"
+                                                        stroke-width="0.75"></line>
+                                                    <polyline id="arrow-head-1" points="5.01 0.38 9.18 0.38 9.18 4.55"
+                                                        fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                                                        stroke-miterlimit="10" stroke-width="0.75"></polyline>
+                                                    <polyline id="arrow-head-2" points="5.01 0.38 9.18 0.38 9.18 4.55"
+                                                        fill="none" stroke="#4e4e4e" stroke-linecap="round"
+                                                        stroke-miterlimit="10" stroke-width="0.75"></polyline>
+                                                </svg> </div>
+                                        </div>
+                                    </div>
+                                </a> </div>
+                        </div>
+                        <div class="c-archive"> <span class="o-title-small">PORTFOLIO</span>
+                            <ul>
+                                <li><a target="_blank" href="portfolio/video-projects.html">Video Projects</a></li>
+                                <li><a target="_blank" href="portfolio/design-projects.html">Design Projects</a></li>
+                                <li><a target="_blank" href="portfolio/web-projects.html">Web Projects</a></li>
+                                <li><a target="_blank" href="portfolio/copy-projects.html">Copywriting Projects</a></li>
+                            </ul>
+                        </div>
+                    </div> <a class="button button--bestia c-play-btn o-arrow" href="process.html">
+                        <div class="button__bg"></div> <span>See Our Process</span>
+                    </a>
+                </div>
+                
+                <!-- Cyberpunk Gallery Section -->
+                <div data-scroll-section="" id="gallery-section">
+                    <div class="gallery-loading">
+                        <div class="loading-container">
+                            <p class="counter"></p>
+                            <div class="line"></div>
+                        </div>
+                    </div>
+                   
+                    <canvas class="gallery-canvas"></canvas>
+                </div>
+                
+                <div data-scroll-section="" class="c-honors o-section">
+                    <div class="c-honors__title">
+                        <h2 class="js-reveal o-title"> <span class="line-parent"><span class="line-child">Cl<span
+                                        class="o-accent">i</span>ents</span></span> </h2> <span class="o-title-small">Our
+                            <span class="o-accent">valued</span> partners and<br>successful collaborations.</span>
+                    </div>
+                    <div class="c-honors__wrap">
+                        <div> <svg class="o-ui-arrow" width="64" height="64" viewBox="0 0 64 64" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3.10162 3.10156L62.9999 62.9999" stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+                                <path d="M63 1.00001L63 63L0.999989 63" stroke-linecap="round" stroke-linejoin="round">
+                                </path>
+                            </svg>
+                            <div class="c-featured" data-scroll="" data-scroll-speed="-1"> <a
+                                    href="featured-project.html">
+                                    <span class="o-title-small">Featured</span>
+                                    <p>Major Brand Campaign</p> <img src="images/featured-client.d60093a0.JPG"
+                                        alt="Client Project">
+                                    <p>Comprehensive campaign including video production, graphic design, and web development for a major brand.</p>
+                                </a> </div>
+                        </div>
+                        <div class="c-honors__list">
+                            <ul>
+                                <li>
+                                    <div> <span class="o-title-small"><span class="o-accent">for
+                                            </span>Tech Startup<br>2023</span>
+                                        <p><span>Website & Video Content</span></p>
+                                    </div> <a href="project1.html"> <img
+                                            src="images/new-tab.737d741b.svg" alt="Visit"> </a>
+                                </li>
+                                <li>
+                                    <div> <span class="o-title-small">E-commerce<br>2023</span>
+                                        <p><span>Brand Design & Copy</span></p>
+                                    </div> <a href="project2.html">
+                                        <img src="images/new-tab.737d741b.svg" alt="Visit"> </a>
+                                </li>
+                                <li>
+                                    <div> <span class="o-title-small"><span class="o-accent">for
+                                            </span>Media Company<br>2022</span>
+                                        <p><span>Video Production</span></p>
+                                    </div> <a href="project3.html"> <img
+                                            src="images/new-tab.737d741b.svg" alt="Visit"> </a>
+                                </li>
+                                <li>
+                                    <div> <span class="o-title-small"><span class="o-accent">for
+                                            </span>Non-Profit<br>2022</span>
+                                        <p><span>Full Campaign</span></p>
+                                    </div> <a href="project4.html"> <img
+                                            src="images/new-tab.737d741b.svg" alt="Visit"> </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <footer data-scroll-section=""> <svg id="c-circle" viewBox="0 0 1254 1254" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="627" cy="627" r="627" fill="url(#paint0_radial_3260_3)"></circle>
+                        <defs>
+                            <radialGradient id="paint0_radial_3260_3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                                gradientTransform="translate(627) rotate(90) scale(813)">
+                                <stop stop-color="#F3F3F3" stop-opacity="0.45"></stop>
+                                <stop offset="1" stop-color="white" stop-opacity="0"></stop>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <div class="c-footer">
+                        <div class="c-footer__title">
+                            <div> <svg class="o-desktop o-ui-arrow" width="64" height="64" viewBox="0 0 64 64"
+                                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3.10162 3.10156L62.9999 62.9999" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                    <path d="M63 1.00001L63 63L0.999989 63" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                </svg> </div>
+                            <div>
+                                <h2 class="js-reveal o-title"> <span class="line-parent"><span class="line-child">Let's
+                                            <span class="o-desktop u-inline">Create</span></span></span> <span
+                                        class="line-parent o-mobile"><span class="line-child">Co<span
+                                                class="o-accent">nn</span>ect</span></span> <span
+                                        class="line-parent o-desktop"><span class="line-child">Something Amazing</span></span> <span
+                                        class="line-parent o-desktop"><span class="line-child">Together</span></span> </h2>
+                            </div>
+                        </div>
+                        <div class="c-footer__cta">
+                            <div> <a href="/cdn-cgi/l/email-protection#9bf3f2dbfaf9f3f2e8f3fef0f1f3fab5f6f8"
+                                    data-router-disabled="" class="button button--bestia">
+                                    <div class="button__bg"></div><span>Write a Message</span>
+                                </a> </div>
+                            <div> <a href="javascript:void(0)" id="contact_btn" data-router-disabled=""
+                                    class="button button--bestia contact_btn">
+                                    <div class="button__bg"></div><span>Discuss Project</span>
+                                </a> </div>
+                        </div>
+                    </div>
+                    <div class="c-footer__socials">
+                        <div data-scroll="">
+                            <div style="--order:1"> <a href="https://www.behance.net/crafiq">
+                                    <div>
+                                        <p>Behance</p>
+                                        <p>@crafiq</p>
+                                    </div> <img src="images/behance.ca83ecae.svg" alt="Behance">
+                                </a> </div>
+                            <div style="--order:2"> <a href="https://www.instagram.com/crafiq/">
+                                    <div>
+                                        <p>Instagram</p>
+                                        <p>@crafiq</p>
+                                    </div> <img src="images/insta.f788fd3b.svg" alt="Instagram">
+                                </a> </div>
+                            <div style="--order:3"> <a href="https://twitter.com/crafiq">
+                                    <div>
+                                        <p>Twitter</p>
+                                        <p>@crafiq</p>
+                                    </div> <img src="images/twitter.4c1829c0.svg" alt="Twitter">
+                                </a> </div>
+                            <div style="--order:4"> <a href="https://dribbble.com/crafiq">
+                                    <div>
+                                        <p>Dribbble</p>
+                                        <p>@crafiq</p>
+                                    </div> <img src="images/dribbble.b18d5ad5.svg" alt="Dribbble">
+                                </a> </div>
+                        </div>
+                        <div class="c-footer__copy">
+                            <p><span><span class="js-year">2023</span> CRAFIQ, All rights reserved • </span><span
+                                    class="c-footer-credit">Credits</span></p>
+                            <div> <a href="./about/" data-router-disabled="">About Us</a> </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </main>
+    <div class="c-credits">
+        <div style="--order:1">
+            <p>Technologies</p> <a href="https://github.com/locomotivemtl/locomotive-scroll">Locomotive Scroll,</a> <a
+                href="https://highway.js.org/">Highway.js,</a> <a href="https://greensock.com/gsap/">GSAP</a>
+        </div>
+        <div style="--order:2">
+            <p>Fonts</p> <a href="http://collletttivo.it/" class="o-accent">Mazius,</a> <a
+                href="https://www.tinkov.info/">Gilroy</a>
+        </div>
+        <div style="--order:3">
+            <p>Designed and Developed By</p> <a href="https://crafiq.com/">CRAFIQ</a>
+        </div>
+        <div style="--order:4;cursor:pointer"> <img src="images/close.e11d51cb.svg" alt="close"> </div>
+    </div>
+    <div class="c-cate"> <img src="images/cate1.012f66c0.png" alt="Ready to start your project?">
+        <div> <button>Yes</button> <button>Not Now</button> </div>
+    </div>
+    <div class="c-overlay" id="js-overlay"></div>
+    <div class="c-contact" id="js-contact"> <span class="c-error">Please enter a valid Email</span>
+        <div class="c-progress"> <span id="js-prog"></span> </div>
+        <div class="c-buttons">
+            <div id="js-count" style="opacity:0">
+                <p><span>1</span> / 7</p>
+            </div>
+            <div class="c-close"> <img src="images/close.e11d51cb.svg" alt="Close"> </div>
+        </div>
+        <form name="export" method="POST" id="contact">
+            <div class="c-slider" id="js-slider">
+                <div class="--welcome c-message"> <span>🙌</span>
+                    <h1 class="js-split">Hi There!</h1>
+                    <p class="js-split">Excited to learn about your project and how we can help bring your vision to life.</p>
+                    <p class="js-split">Let's Begin!</p> <img src="images/ui-arrow-desktop.02091565.svg" alt=">">
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">May I please have your name?</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div class="s-text" style="--order:1"> <input type="text" name="Name"
+                                placeholder="Type your name"> </div>
+                    </div>
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">Which service are you most interested in?</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div style="--order:1"> <input type="radio" name="Service" id="video" value="Video Editing">
+                            <label for="video">Video Editing</label> </div>
+                        <div style="--order:2"> <input type="radio" name="Service" id="graphic" value="Graphic Design">
+                            <label for="graphic">Graphic Design</label> </div>
+                        <div style="--order:3"> <input type="radio" name="Service" id="web" value="Web Development">
+                            <label for="web">Web Development</label> </div>
+                        <div style="--order:4"> <input type="radio" name="Service" id="copy" value="Copywriting">
+                            <label for="copy">Copywriting</label> </div>
+                    </div>
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">What budget range do you have in mind?</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div style="--order:1"> <input type="radio" name="Budget" id="range1" value="less than 500">
+                            <label for="range1">Less than $500</label> </div>
+                        <div style="--order:2"> <input type="radio" name="Budget" id="range2" value="500-2k"> <label
+                                for="range2">$500 - $2k</label> </div>
+                        <div style="--order:3"> <input type="radio" name="Budget" id="range3" value="2k-5k"> <label
+                                for="range3">$2k - $5k</label> </div>
+                        <div style="--order:4"> <input type="radio" name="Budget" id="range4" value="5k+"> <label
+                                for="range4">More than $5k</label> </div>
+                    </div>
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">Awesome, How should we get in touch with you?</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div class="s-text" style="--order:1"> <input type="email" name="Email" placeholder="Your Email"
+                                required=""> </div>
+                    </div>
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">How did you hear about CRAFIQ?</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div style="--order:1"> <input type="radio" name="Source" id="social" value="Social Media">
+                            <label for="social">Social Media</label> </div>
+                        <div style="--order:2"> <input type="radio" name="Source" id="referral" value="Referral"> <label
+                                for="referral">Referral</label> </div>
+                        <div style="--order:3"> <input type="radio" name="Source" id="search" value="Search"> <label
+                                for="search">Search Engine</label> </div>
+                        <div style="--order:4"> <input type="radio" name="Source" id="other" value="Others"> <label
+                                for="other">Others</label> </div>
+                    </div>
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">Any additional contact info?</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div class="s-text" style="--order:1"> <input type="text" name="Website"
+                                placeholder="Personal or Company Website"> </div>
+                        <div class="s-text" style="--order:2"> <input type="tel" name="Phone"
+                                placeholder="Phone Number"> </div>
+                        <div class="s-text" style="--order:3"> <input type="text" name="Socials" multiple=""
+                                placeholder="Socials(Separate by Comma)"> </div>
+                    </div>
+                </div>
+                <div class="c-query">
+                    <div class="c-title">
+                        <h2 class="js-split">Lastly, tell us about your project!</h2>
+                    </div>
+                    <div class="c-reply">
+                        <div class="s-text s-text-area" style="--order:1"> <textarea name="Message" rows="5"
+                                placeholder="Tell us more about your project vision and goals."></textarea> </div>
+                    </div>
+                </div>
+                <div class="--welcome c-message"> <span>👌</span>
+                    <h1 class="js-split">Thank You!</h1>
+                    <p class="js-split">Your information has been received. We'll get back to you soon to discuss your project.</p>
+                    <p class="js-split">Looking forward to working with you!</p> <img src="images/ui-arrow-desktop.02091565.svg" alt=">">
+                </div>
+            </div>
+        </form>
+        <div class="c-buttons">
+            <div class="c-back" id="js-back" style="visibility:hidden;opacity:0"> <img src="images/back.62af88e3.svg"
+                    alt="Back"> </div>
+            <div class="c-swap">
+                <div class="c-skip" id="js-skip">
+                    <p>Skip</p>
+                </div> <button id="js-submit" form="contact" type="submit">Send Message</button>
+            </div>
+        </div>
+    </div>
+   
+    <script data-cfasync="false" src="js/email-decode.min.js"></script>
+    <script src="js/playbook.9fb05f6e.js"></script>
+    
+    <!-- Cyberpunk Gallery Script -->
+    <script>
+        const imagePaths = [
+            'https://images.unsplash.com/photo-1608687087357-845abfade367?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1604818640599-71bda0165d53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1574357278720-2809ce8065db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1602136773736-34d445b989cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1501769752-a59efa2298ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1558961166-9c584702dcb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1571182160015-2169f6e1aa5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1555852224-2a3e675fc47e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk3NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1620215175664-cb9a6f5b6103?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk4NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1539606328118-80c679838702?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk4NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1574357278720-2809ce8065db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk4NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1574357265250-10c88f63ebfd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk4NzE&ixlib=rb-4.0.3&q=80&w=400',
+            'https://images.unsplash.com/photo-1536901766856-5d45744cd180?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2Njc1NTk5MjA&ixlib=rb-4.0.3&q=80&w=400',
+        ];
+        
+        class Utilities {
+            static norm(value, min, max) {
+                return (value - min) / (max - min);
+            }
+        
+            static lerp(norm, min, max) {
+                return (max - min) * norm + min;
+            }
+        
+            static map(value, sourceMin, sourceMax, destMin, destMax) {
+                return this.lerp(this.norm(value, sourceMin, sourceMax), destMin, destMax);
+            }
+        
+            static clamp(value, min, max) {
+                return Math.min(Math.max(value, min), max);
+            }
+        
+            static distance(x0, y0, x1, y1) {
+                const dx = x1 - x0;
+                const dy = y1 - y0;
+        
+                return Math.sqrt(dx * dx + dy * dy);
+            }
+        
+            static randomRange(min, max) {
+                return min + Math.random() * (max - min);
+            }
+        
+            static randomInt(min, max) {
+                return Math.floor(min + Math.random() * (max - min + 1));
+            }
+        
+            static randomDist(min, max, iterations) {
+                let total = 0;
+        
+                for (let i = 0; i < iterations; i++) {
+                    total += this.randomRange(min, max);
+                }
+        
+                return total / iterations;
+            }
+        
+            static degreesToRads(degrees) {
+                return degrees / 180 * Math.PI;
+            }
+        
+            static radsToDegrees(radians) {
+                return radians * 180 / Math.PI;
+            }
+        
+            static roundToPlaces(value, places) {
+                const mult = Math.pow(10, places);
+        
+                return Math.round(value * mult) / mult;
+            }
+        
+            static roundNearest(value, nearest) {
+                return Math.round(value / nearest) * nearest;
+            }
+        }
+        
+        class Loading {
+            constructor() {
+                this.load = document.getElementsByClassName('gallery-loading')[0];
+                this.line = document.getElementsByClassName('line')[0];
+                this.counter = document.getElementsByClassName('counter')[0];
+                this.imagePaths = imagePaths;
+                this.loadedNumber = 1;
+                this.percentage = 0;
+                this.num = 0;
+            }
+        
+            initialize() {
+                return new Promise((resolve, reject) => {
+                    this.loadImages(resolve, reject);
+                });
+            }
+        
+            loadImages(resolve, reject) {
+                for (let i = 0; i < this.imagePaths.length; i++) {
+                    const path = this.imagePaths[i];
+                    const image = new Image();
+        
+                    image.src = path;
+                    image.crossOrigin = "anonymous";
+                    
+                    image.addEventListener('load', () => {
+                        this.percentage = this.getPercentage(this.loadedNumber++);
+                    });
+                }
+        
+                this.drawPercentage(resolve, reject);
+            }
+        
+            getPercentage(num) {
+                return Math.floor(num / this.imagePaths.length * 100);
+            }
+        
+            drawPercentage(resolve, reject) {
+                if (this.num < this.percentage) {
+                    this.num++;
+                }
+        
+                this.line.style.width = this.num + '%';
+                this.counter.textContent = this.num + '%';
+        
+                if (this.num === 100) {
+                    this.cancelDrawLoopCounterNumber(resolve, reject);
+        
+                    return;
+                }
+        
+                this.animationID = requestAnimationFrame(this.drawPercentage.bind(this, resolve, reject));
+            }
+        
+            cancelDrawLoopCounterNumber(resolve, reject) {
+                cancelAnimationFrame(this.animationID);
+                
+                this.addClass(resolve, reject);
+            }
+            
+            addClass(resolve, reject) {
+                this.delay(400)
+                    .then(() => {
+                        this.load.classList.add('loaded');
+                        this.line.classList.add('loaded');
+                        this.counter.classList.add('loaded');
+                        
+                        resolve();
+                    });
+            }
+            
+            delay(time) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        resolve();
+                    }, time);
+                });
+            }
+        }
+        
+        class FullScreen {
+            constructor() {
+                this.setupEvents();
+                this.initialize();
+            }
+        
+            initialize() {
+                const vh = window.innerHeight * 0.01;
+                
+                document.documentElement.style.setProperty('--vh', `${vh}px`);
+            }
+        
+            setupEvents() {
+                window.addEventListener('resize', this.onResize.bind(this), false);
+            }
+        
+            onResize() {
+                this.initialize();
+            }
+        }
+        
+        class DrawMainImage {
+            constructor(ctx, width, height) {
+                this.ctx = ctx;
+                this.width = width;
+                this.height = height;
+        
+                this.initialize();
+            }
+        
+            initialize() {
+                this.canvas = document.createElement('canvas');
+                this.ctx2 = this.canvas.getContext('2d');
+                this.image = null;
+                this.stopWatch = new Stopwatch();
+                this.dataArr = [];
+            }
+        
+            drawImage(src) {
+                this.isLoaded = false;
+                this.image = new Image();
+                this.image.src = src;
+                this.image.crossOrigin = "anonymous";
+                
+                this.image.addEventListener('load', () => {
+                    this.stopWatch.initialize();
+        
+                    let imageWidth, ratio, imageHeight;
+        
+                    if (this.image.width >= this.image.height) {
+                        imageWidth = Math.min(this.width * 0.9, this.image.width);
+                        ratio = this.image.width / this.image.height;
+                        imageHeight = imageWidth / ratio;
+                    } else {
+                        imageHeight = Math.min(this.height * 0.9, this.image.height);
+                        ratio = this.image.height / this.image.width;
+                        imageWidth = imageHeight / ratio;
+        
+                        if (imageWidth >= this.width * 0.9) {
+                            imageWidth = Math.min(this.width * 0.9, this.image.width);
+                            ratio = this.image.width / this.image.height;
+                            imageHeight = imageWidth / ratio;
+                        }
+                    }
+        
+                    this.canvas.width = imageWidth;
+                    this.canvas.height = imageHeight;
+                    
+                    this.ctx2.clearRect(0, 0, imageWidth, imageHeight);
+                    this.ctx2.drawImage(this.image, 0, 0, imageWidth, imageHeight);
+                    
+                    this.getImageData();
+                    this.isLoaded = true;
+                });
+            }
+        
+            getImageData() {
+                this.dataArr = [];
+                
+                let preHeight = 0, addHeight = 0;
+                for (let i = 0; i < this.canvas.height; i += addHeight) {
+                    const obj = {};
+        
+                    addHeight = Utilities.randomInt(5, 20);
+        
+                    if (preHeight + addHeight > this.canvas.height) {
+                        addHeight = Math.floor(this.canvas.height - preHeight); 
+                    }
+        
+                    if (addHeight === 0) return;
+        
+                    const image = this.ctx2.getImageData(
+                        0,
+                        preHeight,
+                        this.canvas.width,
+                        addHeight
+                    );
+        
+                    obj.image = image;
+                    obj.height = preHeight;
+                    obj.width = Math.random() * this.width * 0.5 - this.width * 0.25;
+        
+                    this.dataArr.push(obj);
+        
+                    preHeight += addHeight;
+                }
+            }
+            
+            addImage(t) {
+                if (!this.isLoaded) return;
+        
+                for (let i = 0; i < this.dataArr.length; i++) {
+                    this.ctx.putImageData(
+                        this.dataArr[i].image,
+                        this.width / 2 - this.canvas.width / 2 + this.dataArr[i].width,
+                        this.height / 2 - this.canvas.height / 2 + this.dataArr[i].height
+                    );
+                }
+        
+                this.moveImage();
+            }
+            
+            moveImage() {
+                this.stopWatch.calculateTime();
+                
+                const t = 1.0 - Math.min(this.stopWatch.getElapsedTime() * 0.0002, 1.0);
+                
+                this.e = this.ease(t);
+        
+                for (let i = 0; i < this.dataArr.length; i++) {
+                    this.dataArr[i].width *= this.e;
+                }
+            }
+            
+            deleteImage(t) {
+                if (!this.isLoaded) return;
+        
+                for (let i = 0; i < this.dataArr.length; i++) {
+                    this.ctx.putImageData(
+                        this.dataArr[i].image,
+                        this.width / 2 - this.canvas.width / 2 + this.dataArr[i].width + 
+                        Math.tan(t * 0.01 + this.dataArr[i].height / Math.PI) * 100,
+                        this.height / 2 - this.canvas.height / 2 + this.dataArr[i].height
+                    );
+                }
+            }
+        
+            ease(x) {
+                return 1 - Math.sqrt(1 - Math.pow(x, 2));
+            }
+        }
+        
+        class Sketch {
+            constructor(gallerySection) {
+                this.gallerySection = gallerySection;
+                this.setupCanvas();
+                this.setupEvents();
+                this.initialize();
+            }
+        
+            setupCanvas() {
+                this.canvas = document.createElement('canvas');
+                this.ctx = this.canvas.getContext('2d');
+        
+                this.canvas.ariaLabel = 'This is images gallery.';
+                this.canvas.role = 'img';
+                
+                this.canvas.style.position = 'absolute';
+                this.canvas.style.top = '0';
+                this.canvas.style.left = '0';
+                this.canvas.style.width = '100%';
+                this.canvas.style.height = '100%';
+                this.canvas.style.display = 'block';
+                this.canvas.style.background = 'transparent';
+                this.canvas.style.zIndex = '1';
+                
+                this.gallerySection.appendChild(this.canvas);
+            }
+        
+            setupEvents() {
+                window.addEventListener('resize', this.onResize.bind(this), false);
+                window.addEventListener('wheel', this.onWheel.bind(this), false);
+                this.gallerySection.addEventListener('click', this.onClick.bind(this), false);
+                this.gallerySection.addEventListener('mousemove', this.onMousemove.bind(this), false);
+                this.gallerySection.addEventListener('touchstart', this.onTouchstart.bind(this), false);
+                this.gallerySection.addEventListener('touchmove', this.onTouchmove.bind(this), false);
+            }
+        
+            onMousemove(e) {
+                const rect = this.gallerySection.getBoundingClientRect();
+                this.touchInfos.mouse.x = (e.clientX / this.width) * this.width - this.width / 2;
+                this.touchInfos.mouse.y = ((e.clientY - rect.top) / this.height) * this.height - this.height / 2;
+            }
+        
+            onTouchstart(e) {
+                const t = e.targetTouches[0];
+                const rect = this.gallerySection.getBoundingClientRect();
+        
+                this.touchInfos.fing.start.x = t.pageX;
+                this.touchInfos.fing.start.y = t.pageY - rect.top;
+            }
+        
+            onTouchmove(e) {
+                const t = e.targetTouches[0];
+                const rect = this.gallerySection.getBoundingClientRect();
+                
+                this.touchInfos.mouse.x = (t.pageX / this.width) * this.width - this.width / 2;
+                this.touchInfos.mouse.y = ((t.pageY - rect.top) / this.height) * this.height - this.height / 2;
+        
+                this.touchInfos.fing.move.x = t.pageX;
+                this.touchInfos.fing.move.y = t.pageY - rect.top;
+        
+                this.touchInfos.fing.end.x = this.touchInfos.fing.start.x - this.touchInfos.fing.move.x; 
+                this.touchInfos.fing.end.y = this.touchInfos.fing.start.y - this.touchInfos.fing.move.y; 
+                
+                this.touchInfos.delta.x += this.touchInfos.fing.end.x * 0.0003;
+                this.touchInfos.delta.y += this.touchInfos.fing.end.y * 0.0003;
+            }
+            
+            onResize() {
+                if (this.preWidth === this.gallerySection.offsetWidth) {
+                    this.height = this.canvas.height = this.gallerySection.offsetHeight;
+                    
+                    return;
+                }
+        
+                this.initialize();
+            }
+        
+            onWheel(e) {
+                this.touchInfos.delta.x += e.deltaX * 0.0005;
+                this.touchInfos.delta.y += e.deltaY * 0.0005;
+            }
+        
+            onClick(e) {
+                if (this.isDisplayed) {
+                    this.isDeleating = true;
+                    
+                    setTimeout(() => {
+                        this.isDeleating = false;
+                        this.isDisplayed = false;
+                    }, 160);
+                    
+                    return;
+                } else {
+                    this.isDisplayed = false;
+                }
+                
+                const rect = this.gallerySection.getBoundingClientRect();
+                const x = this.touchInfos.mouse.x = (e.clientX / this.width) * this.width - this.width / 2;
+                const y = this.touchInfos.mouse.y = ((e.clientY - rect.top) / this.height) * this.height - this.height / 2;
+                
+                for (let i = 0; i < this.shapes.length; i++) {
+                    const s = this.shapes[i];
+        
+                    if (this.isHovered(s, x, y)) {
+                        this.isDisplayed = true;
+                        this.M.drawImage(s.image.src);
+                        
+                        return;
+                    }
+                }
+            }
+            
+            initialize() {
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                }
+                
+                this.paths = imagePaths;
+                this.isDisplayed = false;
+        
+                this.hasHover = window.matchMedia('(hover: hover)').matches;
+        
+                this.setupSizes();
+                this.setupShapes();
+                
+                this.focus = {
+                    x: 0,
+                    y: 0,
+                    s: this.size
+                };
+                
+                this.touchInfos = {
+                    mouse: {
+                        x: 0,
+                        y: 0
+                    },
+                    delta: {
+                        x: 0,
+                        y: 0
+                    },
+                    fing: {
+                        start: {
+                            x: null,
+                            y: null
+                        }, 
+                        move: {
+                            x: null,
+                            y: null
+                        },
+                        end: {
+                            x: null,
+                            y: null
+                        }
+                    }
+                };
+                
+                this.G = new Glitch(this.ctx, this.width, this.height, 50, 200);
+                this.M = new DrawMainImage(this.ctx, this.width, this.height);
+        
+                this.render(0);
+            }
+            
+            setupSizes() {
+                this.width = this.preWidth = this.canvas.width = this.gallerySection.offsetWidth;
+                this.height = this.canvas.height = this.gallerySection.offsetHeight;
+            }
+        
+            setupShapes() {
+                const edge = Math.max(this.width, this.height);
+        
+                this.radius = edge / 2;
+                this.numberOfShape = 16;
+                this.size = this.radius / (this.numberOfShape / 6);
+                this.shapes = [];
+                
+                let index = 0;
+                for (let x = 0; x < this.numberOfShape; x++) {
+                    for (let y = 0; y < this.numberOfShape; y++) {
+                        const params = {
+                            x: x,
+                            y: y,
+                            i: index++,
+                            c: this.ctx,
+                            s: this.size,
+                            r: this.radius,
+                            n: this.numberOfShape,
+                            p: this.paths[Math.floor(Math.random() * (this.paths.length - 1))]
+                        };
+                        const s = new Shape(params);
+                        
+                        this.shapes.push(s);
+                    }
+                }
+            }
+        
+            drawFocus(s, hover) {
+                if (hover === false) {
+                    this.focus.s += (0 - this.focus.s) * 0.16;
+                    this.focus.x += (this.touchInfos.mouse.x - this.focus.x) * 0.16;
+                    this.focus.y += (this.touchInfos.mouse.y - this.focus.y) * 0.16;
+                    
+                    this.ctx.save();
+                    this.ctx.strokeStyle = '#FE296D';
+                    this.ctx.lineWidth = 1;
+                    this.ctx.strokeRect(this.focus.x - this.focus.s / 2, this.focus.y - 
+                    this.focus.s / 2, this.focus.s, this.focus.s);
+                    this.ctx.restore();
+                } else {
+                    this.focus.s += (this.size * s.ratio - this.focus.s) * 0.16;
+                    this.focus.x += (s.x - this.focus.x) * 0.16;
+                    this.focus.y += (s.y - this.focus.y) * 0.16;
+                    
+                    this.ctx.save();
+                    this.ctx.strokeStyle = '#FE296D';
+                    this.ctx.lineWidth = 5 * s.ratio;
+                    this.ctx.strokeRect(this.focus.x - this.focus.s / 2, 
+                    this.focus.y - this.focus.s / 2, this.focus.s, this.focus.s);
+                    this.ctx.restore();
+                };
+            }
+        
+            isHovered(shape, x, y) {
+                if (
+                     shape.displayed === true &&
+                     x > shape.x - this.size / 2 * shape.ratio &&
+                     x < shape.x + this.size / 2 * shape.ratio &&
+                     y > shape.y - this.size / 2 * shape.ratio &&
+                     y < shape.y + this.size / 2 * shape.ratio
+                   ) 
+                {
+                    return true;
+                } 
+            }
+        
+            resetParams() {
+                this.hover = false;
+                this.gallerySection.style.cursor = 'initial';
+            }
+            
+            render(t) {
+                this.resetParams();
+                
+                this.ctx.clearRect(0, 0, this.width, this.height);
+                this.ctx.save();
+                this.ctx.translate(this.width / 2, this.height / 2);
+        
+                let hoveredIndex;
+                for (let i = 0; i < this.shapes.length; i++) {
+                    const s = this.shapes[i];
+        
+                    this.shapes[i].draw(this.touchInfos);
+                    
+                    if (this.isHovered(s, this.touchInfos.mouse.x, this.touchInfos.mouse.y)) {
+                        this.gallerySection.style.cursor = 'zoom-in';
+                        this.hover = true;
+                        hoveredIndex = i;
+                    }
+                }
+                
+                this.drawFocus(this.shapes[hoveredIndex], this.hover);
+        
+                if (Math.random() < 0.01) {
+                    this.G.draw(t);
+                }
+                
+                if (this.isDisplayed && this.isDeleating !== true) {
+                    this.ctx.globalAlpha = 0.8;
+                    this.ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+                    this.M.addImage(t);
+                }
+        
+                if (this.isDeleating) {
+                    this.M.deleteImage(t);
+                }
+                
+                this.ctx.restore();
+                
+                this.animationId = requestAnimationFrame(this.render.bind(this));
+            }
+        }
+        
+        class Shape {
+            constructor(params) {
+                this.ctx = params.c;
+                this.xIndex = params.x;
+                this.yIndex = params.y;
+                this.index = params.i;
+                this.radius = params.r;
+                this.numberOfShape = params.n;
+                this.size = params.s;
+                this.image = new Image();
+                this.image.crossOrigin = "anonymous";
+                this.image.src = params.p;
+                this.ratio = 0;
+                this.displayed = true;
+                this.initialize();
+            }
+        
+            initialize() {
+                this.xRadian = Math.PI * 2 / this.numberOfShape * this.xIndex;
+                this.yRadian = Math.PI * 2 / this.numberOfShape * this.yIndex;
+            }
+        
+            updateParams(infos) {
+                this.x = Math.sin(this.xRadian + infos.delta.x) * this.radius;
+                this.y = Math.cos(this.yRadian + infos.delta.y) * this.radius;
+        
+                this.ratio = this.getNormalizedDist(infos);
+            }
+        
+            getNormalizedDist(infos) {
+                let tmp;
+                tmp = Math.sqrt(this.x * this.x + this.y * this.y) / this.radius;
+                tmp = this.ease(tmp);
+                tmp = 1 - Math.min(tmp, 1);
+        
+                return tmp;
+            }
+        
+            ease(t) {
+                return t * t * t;
+            }
+        
+            draw(infos) {
+                this.updateParams(infos);
+                
+                if (Math.sin(this.yRadian + infos.delta.y) > 
+                0 || Math.cos(this.xRadian + infos.delta.x) > 0) {
+                    this.displayed = false;
+                    
+                    return;
+                }
+                
+                this.displayed = true;
+        
+                this.ctx.save();
+                this.ctx.translate(this.x, this.y);
+                this.ctx.scale(this.ratio, this.ratio);
+                this.ctx.translate(-this.x, -this.y);
+                
+                this.ctx.globalAlpha = this.ratio;
+                this.ctx.drawImage(
+                    this.image,
+                    this.image.width / 2 - this.size / 2,
+                    this.image.height / 2 - this.size / 2,
+                    this.size,
+                    this.size,
+                    this.x - this.size / 2,
+                    this.y - this.size / 2,
+                    this.size,
+                    this.size
+                );
+        
+                this.ctx.restore();
+            }
+        }
+        
+        class Glitch {
+            constructor(ctx, width, height, min, max) {
+                this.ctx = ctx;
+                this.width = width;
+                this.height = height;
+                this.min = min;
+                this.max = max;
+                this.dataArr = [];
+            }
+        
+            getImageData() {
+                let preHeight = 0, addHeight = 0;
+                for (let i = 0; i < this.height; i += addHeight) {
+                    const obj = {};
+        
+                    addHeight = Utilities.randomInt(this.min, this.max);
+        
+                    if (preHeight + addHeight > this.height) {
+                        addHeight = Math.floor(this.height - preHeight); 
+                    }
+                    
+                    if (addHeight === 0) {
+                        return;
+                    }
+        
+                    const image = this.ctx.getImageData(0, preHeight, this.width, preHeight + addHeight);
+        
+                    obj.image = image;
+                    obj.height = preHeight;
+        
+                    this.dataArr.push(obj);
+        
+                    preHeight += addHeight
+                }
+            }
+        
+            addImage(t) {
+                for (let i = 0; i < this.dataArr.length ; i++) {
+                    if (Math.random() > 0.01) {
+                        this.ctx.putImageData(
+                            this.dataArr[i].image,
+                            Math.tan(this.dataArr[i].height * 0.1 + t) * 10 * Math.random(),
+                            this.dataArr[i].height
+                        );
+                    } else {
+                        this.ctx.putImageData(
+                            this.dataArr[Math.floor(this.dataArr.length * Math.random())].image,
+                            this.width * Math.random() - this.width / 2,
+                            this.dataArr[i].height
+                        );
+                    }
+                }
+            }
+        
+            draw(t) {
+                this.dataArr = [];
+                this.getImageData();
+                this.addImage(t);
+            }
+        }
+        
+        class Stopwatch {
+            constructor() {
+                this.initialize();
+            }
+        
+            initialize() {
+                const time = Date.now();
+        
+                this.startTime = time;
+                this.lastTime = time;
+            }
+        
+            calculateTime() {
+                const time = Date.now();
+        
+                this.elapsedTime = time - this.startTime;
+                this.lastTime = time;
+            }
+        
+            getElapsedTime() {
+                return this.elapsedTime;
+            }
+        }
+        
+        // Initialize the gallery when the page is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const gallerySection = document.getElementById('gallery-section');
+            const L = new Loading();
+            
+            L.initialize()
+                .then(() => {
+                    const F = new FullScreen();
+                    const S = new Sketch(gallerySection);
+                });
+        });
+
+        // Video auto-play on hover functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cursor = document.getElementById('js-cursor');
+            const videos = cursor.querySelectorAll('video');
+            
+            // Preload videos
+            videos.forEach(video => {
+                video.preload = 'auto';
+                video.muted = true;
+                video.loop = true;
+                video.playsInline = true;
+            });
+            
+            // Play videos when parent div is hovered
+            cursor.addEventListener('mouseenter', function(e) {
+                if (e.target.closest('[data-animate="true"]')) {
+                    const videosInSection = e.target.closest('[data-animate="true"]').querySelectorAll('video');
+                    videosInSection.forEach(video => {
+                        video.play().catch(e => console.log('Video autoplay failed:', e));
+                    });
+                }
+            });
+            
+            // Pause videos when mouse leaves
+            cursor.addEventListener('mouseleave', function(e) {
+                if (e.target.closest('[data-animate="true"]')) {
+                    const videosInSection = e.target.closest('[data-animate="true"]').querySelectorAll('video');
+                    videosInSection.forEach(video => {
+                        video.pause();
+                        video.currentTime = 0;
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
